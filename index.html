@@ -109,13 +109,18 @@
       if (error) {
         alert(error.message)
       } else {
-        // Insert role into profiles table
-        const { error: profileError } = await supabase
-          .from("profiles")
-          .insert([{ id: data.user.id, role: role }])
+        const user = data.user ?? data.session?.user
+        if (user) {
+          const { error: profileError } = await supabase
+            .from("profiles")
+            .insert([{ id: user.id, role: role }])
 
-        if (profileError) alert(profileError.message)
-        else alert("Registration successful. Check your email to confirm.")
+          if (profileError) {
+            alert("Profile insert error: " + profileError.message)
+          } else {
+            alert("Registration successful. Please check your email to confirm.")
+          }
+        }
       }
     }
 
