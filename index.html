@@ -3,10 +3,10 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Supabase Test Signup with Role</title>
+  <title>Supabase Signup + Role Test</title>
 </head>
 <body>
-  <h1>🔑 Supabase Signup + Role Test</h1>
+  <h1>🔑 Supabase Signup with Role</h1>
 
   <input id="email" type="email" placeholder="Enter email" /><br><br>
   <input id="password" type="password" placeholder="Enter password" /><br><br>
@@ -28,7 +28,7 @@
       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV3YXFjeXJvbnVwbHRoaHNrb3l4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY0NDg0ODIsImV4cCI6MjA3MjAyNDQ4Mn0.Sc9stTaUmlXZ6wVZpYUw8MGp_GPdcgD2QsFbEEXcRU0"
     )
 
-    // Attach to window so button works
+    // Expose function globally
     window.signUp = async function () {
       alert("Register button clicked ✅")
 
@@ -49,7 +49,7 @@
       } else {
         const user = data.user ?? data.session?.user
         if (user) {
-          // Insert into profiles table
+          // Insert role into profiles table
           const { error: profileError } = await supabase
             .from("profiles")
             .insert([{ id: user.id, role: role }])
@@ -58,7 +58,7 @@
             alert("Profile insert error: " + profileError.message)
             console.error(profileError)
           } else {
-            alert("Signup + Role insert success ✅ Check Supabase → profiles table")
+            alert("Signup + Role insert success ✅ (check Supabase → profiles table)")
           }
         }
       }
