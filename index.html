@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dr Kembhavi's AI Tools</title>
+  <link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+</head>
+<body class="bg-gray-50 font-sans">
+  <!-- Header -->
+  <header class="bg-green-700 text-white py-6 shadow-md text-center">
+    <h1 class="text-3xl font-bold">Dr Kembhavi's AI Tools</h1>
+    <p class="text-lg">Digital Tools & Resources Hub</p>
+  </header>
+
+  <!-- Auth Section -->
+  <div id="authSection" class="text-center mt-10">
+    <h2 class="text-xl font-bold mb-4">Login / Register</h2>
+    <input id="email" type="email" placeholder="Email" class="border p-2 rounded mb-2 w-64"><br>
+    <input id="password" type="password" placeholder="Password" class="border p-2 rounded mb-2 w-64"><br>
+
+    <!-- Role Selector -->
+    <select id="role" class="border p-2 rounded mb-4 w-64">
+      <option value="bams">BAMS Student</option>
+      <option value="pg">PG Scholar</option>
+      <option value="faculty">Faculty</option>
+    </select><br>
+
+    <button onclick="signIn()" class="bg-green-600 text-white px-4 py-2 rounded">Login</button>
+    <button onclick="signUp()" class="bg-gray-600 text-white px-4 py-2 rounded">Register</button>
+  </div>
+
+  <!-- Tools Section -->
+  <main id="toolsSection" class="hidden max-w-7xl mx-auto py-10 px-4">
+    <h2 class="text-2xl font-semibold text-gray-800 mb-6">Your Tools</h2>
+
+    <!-- Faculty Tools -->
+    <div id="facultyTools" class="grid md:grid-cols-3 gap-6 hidden">
+      <a href="https://drkembhavi-s.github.io/AYU-TEACHER-SELF-ASSESSMENT-TOOL/" target="_blank" class="tool-card">Teacher Self-Assessment Tool</a>
+      <a href="https://drkembhavi-s.github.io/NCISM-BAMS-PA-TERMTEST-MARKING-TOOL/" target="_blank" class="tool-card">NCISM BAMS PA/Term Test Tool</a>
+      <a href="https://drkembhavi-s.github.io/AYU-HOSPITAL-STATISTICS-TOOL/" target="_blank" class="tool-card">Hospital Statistics Tool</a>
+      <a href="https://drkembhavi-s.github.io/AYU-HOSPITAL-PHARMACY-INVENTORY-TOOL/" target="_blank" class="tool-card">Hospital Pharmacy Inventory Tool</a>
+      <a href="https://drkembhavi-s.github.io/AYU-HOSPITAL-SATISTICS-TOOL/" target="_blank" class="tool-card">Hospital Satistics Tool</a>
+      <a href="https://drkembhavi-s.github.io/DRKEMBHAVIS-BAMS-FACULTY-NCISM-CURRICULUM-PLANNER/" target="_blank" class="tool-card">BAMS Faculty Curriculum Planner</a>
+      <a href="https://drkembhavi-s.github.io/JAGMAMCH-PHARMACY-INDENT-SUPPLY-TOOL/" target="_blank" class="tool-card">Pharmacy Indent & Supply Tool</a>
+      <a href="https://drkembhavi-s.github.io/JAGMAMCH-FEE-TRACKING-TOOL/" target="_blank" class="tool-card">Fee Tracking Tool</a>
+      <a href="https://drkembhavi-s.github.io/JAGMAMCH-STOCK-REGISTER-TOOL/" target="_blank" class="tool-card">Stock Register Tool</a>
+      <a href="https://drkembhavi-s.github.io/NCISM-INSPECTION-DOCUMENTS-TOOL/" target="_blank" class="tool-card">NCISM Inspection Documents Tool</a>
+      <a href="https://drkembhavi-s.github.io/JAGMAMCH-ACADEMICCOUNCIL-ANNUALREPORT-TOOL/" target="_blank" class="tool-card">Academic Council Annual Report Tool</a>
+    </div>
+
+    <!-- BAMS Tools -->
+    <div id="bamsTools" class="grid md:grid-cols-3 gap-6 hidden">
+      <a href="https://drkembhavi.github.io/bams-skill-assessment-tool/" target="_blank" class="tool-card">BAMS Skill Assessment Tool</a>
+      <a href="https://drkembhavi-s.github.io/AYURVEDA-STUDENT-ESSENTIAL-SKILL-ASSESSMENT-TOOL/" target="_blank" class="tool-card">Essential Skill Assessment Tool</a>
+      <a href="https://drkembhavi-s.github.io/STUDENT-ESSENTIAL-SKILL-FRAMEWORK-BLUEPRINT-TOOL/" target="_blank" class="tool-card">Skill Framework Blueprint Tool</a>
+    </div>
+
+    <!-- PG Tools -->
+    <div id="pgTools" class="grid md:grid-cols-3 gap-6 hidden">
+      <a href="https://drkembhavi.github.io/ayu-pg-resmeth-mcq-assessment-tool/" target="_blank" class="tool-card">PG Research Methodology MCQ Tool</a>
+      <a href="https://drkembhavi.github.io/ayu-pg-biostat-assessment-tool/" target="_blank" class="tool-card">PG Biostatistics Tool</a>
+      <a href="https://drkembhavi.github.io/sample-size-calc/" target="_blank" class="tool-card">Sample Size Calculator</a>
+      <a href="https://drkembhavi.github.io/ayurevda-study-design-tool/" target="_blank" class="tool-card">Study Design Tool</a>
+      <a href="https://drkembhavi-s.github.io/research-scholar-assessment/" target="_blank" class="tool-card">Research Scholar Assessment</a>
+      <a href="https://drkembhavi-s.github.io/DRKEMBHAVIS-DISSERTATION-TOOL/" target="_blank" class="tool-card">Dissertation Tool</a>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gray-800 text-white text-center py-4 mt-8">
+    <p>© 2025 Dr Kembhavi's AI Tools | Built with ❤️ for Ayurveda Education</p>
+  </footer>
+
+  <!-- Styles -->
+  <style>
+    .tool-card {
+      display: block;
+      background: white;
+      padding: 1.5rem;
+      border-radius: 0.75rem;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.1);
+      transition: all 0.2s;
+      font-weight: bold;
+      color: #166534;
+    }
+    .tool-card:hover { box-shadow: 0 6px 12px rgba(0,0,0,0.2); }
+  </style>
+
+  <!-- Supabase Script -->
+  <script type="module">
+    import { createClient } from "https://cdn.jsdelivr.net/npm/@supabase/supabase-js/+esm"
+
+    const supabase = createClient(
+      "https://uwaqcyronuplthhskoyx.supabase.co",
+      "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV3YXFjeXJvbnVwbHRoaHNrb3l4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY0NDg0ODIsImV4cCI6MjA3MjAyNDQ4Mn0.Sc9stTaUmlXZ6wVZpYUw8MGp_GPdcgD2QsFbEEXcRU0"
+    )
+
+    async function signUp() {
+      const email = document.getElementById("email").value
+      const password = document.getElementById("password").value
+      const role = document.getElementById("role").value
+
+      const { data, error } = await supabase.auth.signUp({
+        email: email,
+        password: password,
+      })
+
+      if (error) {
+        alert(error.message)
+      } else {
+        // Insert role into profiles table
+        const { error: profileError } = await supabase
+          .from("profiles")
+          .insert([{ id: data.user.id, role: role }])
+
+        if (profileError) alert(profileError.message)
+        else alert("Registration successful. Check your email to confirm.")
+      }
+    }
+
+    async function signIn() {
+      const email = document.getElementById("email").value
+      const password = document.getElementById("password").value
+
+      const { data, error } = await supabase.auth.signInWithPassword({
+        email: email,
+        password: password,
+      })
+
+      if (error) {
+        alert(error.message)
+      } else {
+        document.getElementById("authSection").classList.add("hidden")
+        document.getElementById("toolsSection").classList.remove("hidden")
+
+        const { data: { user } } = await supabase.auth.getUser()
+        let { data: profile } = await supabase
+          .from("profiles")
+          .select("role")
+          .eq("id", user.id)
+          .single()
+
+        if (profile.role === "faculty") document.getElementById("facultyTools").classList.remove("hidden")
+        if (profile.role === "bams") document.getElementById("bamsTools").classList.remove("hidden")
+        if (profile.role === "pg") document.getElementById("pgTools").classList.remove("hidden")
+      }
+    }
+  </script>
+</body>
+</html>
