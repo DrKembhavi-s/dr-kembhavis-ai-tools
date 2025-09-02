@@ -3,13 +3,20 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Supabase Test Signup</title>
+  <title>Supabase Test Signup with Role</title>
 </head>
 <body>
-  <h1>🔑 Supabase Signup Test</h1>
+  <h1>🔑 Supabase Signup + Role Test</h1>
 
   <input id="email" type="email" placeholder="Enter email" /><br><br>
   <input id="password" type="password" placeholder="Enter password" /><br><br>
+
+  <!-- Role Selector -->
+  <select id="role">
+    <option value="bams">BAMS Student</option>
+    <option value="pg">PG Scholar</option>
+    <option value="faculty">Faculty</option>
+  </select><br><br>
 
   <button onclick="signUp()">Register</button>
 
@@ -21,14 +28,15 @@
       "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InV3YXFjeXJvbnVwbHRoaHNrb3l4Iiwicm9sZSI6ImFub24iLCJpYXQiOjE3NTY0NDg0ODIsImV4cCI6MjA3MjAyNDQ4Mn0.Sc9stTaUmlXZ6wVZpYUw8MGp_GPdcgD2QsFbEEXcRU0"
     )
 
-    // Attach to window so HTML button can find it
+    // Attach to window so button works
     window.signUp = async function () {
       alert("Register button clicked ✅")
 
       const email = document.getElementById("email").value
       const password = document.getElementById("password").value
+      const role = document.getElementById("role").value
 
-      console.log("Trying signup:", email)
+      console.log("Trying signup:", email, "Role:", role)
 
       const { data, error } = await supabase.auth.signUp({
         email: email,
@@ -39,8 +47,20 @@
         alert("Signup error: " + error.message)
         console.error(error)
       } else {
-        alert("Signup success! ✅ Check Supabase Authentication → Users")
-        console.log("Signup data:", data)
+        const user = data.user ?? data.session?.user
+        if (user) {
+          // Insert into profiles table
+          const { error: profileError } = await supabase
+            .from("profiles")
+            .insert([{ id: user.id, role: role }])
+
+          if (profileError) {
+            alert("Profile insert error: " + profileError.message)
+            console.error(profileError)
+          } else {
+            alert("Signup + Role insert success ✅ Check Supabase → profiles table")
+          }
+        }
       }
     }
   </script>
